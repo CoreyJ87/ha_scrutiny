@@ -135,7 +135,7 @@ MAIN_DISK_SENSOR_DESCRIPTIONS: tuple[SensorEntityDescription, ...] = (
         name="SMART Test Result",
         icon="mdi:shield-check-outline",
         device_class=SensorDeviceClass.ENUM,
-        options=[*ATTR_SMART_STATUS_MAP.values(), ATTR_SMART_STATUS_UNKNOWN],
+        options=[*SCRUTINY_DEVICE_SUMMARY_STATUS_MAP.values(), SCRUTINY_DEVICE_SUMMARY_STATUS_UNKNOWN],
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
 )
@@ -378,9 +378,9 @@ class ScrutinyMainDiskSensor(
             # This status comes from the 'Status' field in the latest SMART snapshot.
             status_code = details_smart_latest.get(ATTR_SMART_OVERALL_STATUS)
             value = (
-                ATTR_SMART_STATUS_MAP.get(status_code, ATTR_SMART_STATUS_UNKNOWN)
+                SCRUTINY_DEVICE_SUMMARY_STATUS_MAP.get(status_code, SCRUTINY_DEVICE_SUMMARY_STATUS_UNKNOWN)
                 if status_code is not None
-                else ATTR_SMART_STATUS_UNKNOWN
+                else SCRUTINY_DEVICE_SUMMARY_STATUS_UNKNOWN
             )
         # Set the sensor's native value.
         self._attr_native_value = value
